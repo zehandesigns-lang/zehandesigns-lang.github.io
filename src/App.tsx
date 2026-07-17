@@ -111,25 +111,30 @@ export default function App() {
     // hands where the design has them, clear of the VENUE button.
     const BG_ZOOM = 1.12
     const BG_ANCHOR = 0.34 // vertical crop anchor: <0.5 reveals more top / drops hands
-    const drawCover = (img: HTMLImageElement | undefined) => {
-      if (!img || !img.complete || !img.naturalWidth) return
+    const drawCover = (img: HTMLImageElement | undefined): boolean => {
+      if (!img || !img.complete || !img.naturalWidth) return false
       const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * BG_ZOOM
       const w = img.naturalWidth * s
       const h = img.naturalHeight * s
       ctx.clearRect(0, 0, W, H)
       ctx.drawImage(img, (W - w) / 2, (H - h) * BG_ANCHOR, w, h)
+      return true
     }
     const drawFrom = (
       seq: HTMLImageElement[],
       tag: string,
       f: number,
       force = false,
-    ) => {
+    ): boolean => {
       const idx = Math.max(0, Math.min(seq.length - 1, Math.round(f)))
       const key = tag + idx
-      if (key === lastKey && !force) return
-      lastKey = key
-      drawCover(seq[idx])
+      if (key === lastKey && !force) return true
+      // Only commit lastKey once the frame ACTUALLY draws. If its image isn't
+      // decoded yet (common on mobile), leave lastKey so the loop retries it as
+      // soon as the image arrives — instead of freezing on the previous frame.
+      const drew = drawCover(seq[idx])
+      if (drew) lastKey = key
+      return drew
     }
 
     let ringStarted = false
@@ -147,14 +152,13 @@ export default function App() {
      * plays itself on a timer. Ring frame 0 is identical to curtain frame 60,
      * so the switch between sequences is invisible.
      */
-    const drawBackground = (p: number, force = false) => {
+    const drawBackground = (p: number, force = false): boolean => {
       if (ringStarted) {
-        drawFrom(ringImgs, 'r', ringIdx(), force)
+        return drawFrom(ringImgs, 'r', ringIdx(), force)
       } else if (p <= OPEN_END) {
-        drawFrom(imgs, 'c', (p / OPEN_END) * (FRAME_COUNT - 1), force)
-      } else {
-        drawFrom(imgs, 'c', FRAME_COUNT - 1, force)
+        return drawFrom(imgs, 'c', (p / OPEN_END) * (FRAME_COUNT - 1), force)
       }
+      return drawFrom(imgs, 'c', FRAME_COUNT - 1, force)
     }
 
     let targetP = 0
@@ -162,7 +166,7 @@ export default function App() {
     let running = false
 
     const render = () => {
-      drawBackground(vp)
+      const drew = drawBackground(vp)
 
       // helper clears as the parchment reads open
       hint.style.opacity = String(
@@ -190,6 +194,8 @@ export default function App() {
       cue.style.opacity = String(
         smoothstep(0.24, 0.32, vp) * (1 - smoothstep(0.8, 0.86, vp)),
       )
+
+      return drew
     }
 
     const loop = () => {
@@ -205,10 +211,12 @@ export default function App() {
         ringStarted = false
       }
 
-      render()
+      const drew = render()
 
+      // keep looping while easing, while the ring plays, OR while the target
+      // frame still hasn't drawn (its image is decoding) → retry until it lands
       const ringAnimating = ringStarted && ringIdx() < RING_COUNT - 1
-      if (vp !== targetP || ringAnimating) requestAnimationFrame(loop)
+      if (vp !== targetP || ringAnimating || !drew) requestAnimationFrame(loop)
       else running = false
     }
     const kick = () => {
@@ -240,8 +248,14 @@ export default function App() {
       kick()
     }
 
-    if (imgs[0].complete) drawBackground(0, true)
-    else imgs[0].onload = () => drawBackground(0, true)
+    // Whenever any frame finishes decoding, re-run the loop so the current
+    // target frame paints as soon as its image is available (mobile networks
+    // deliver these over time, not instantly).
+    const onFrameLoad = () => kick()
+    for (const im of [...imgs, ...ringImgs]) {
+      if (!im.complete) im.addEventListener('load', onFrameLoad)
+    }
+    drawBackground(0, true)
 
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', resize)
@@ -370,7 +384,7 @@ export default function App() {
             <img className="venue-card__art" src="/venue-design.png" alt="" />
             <div className="venue-card__overlay">
               <div className="venue-card__name">
-                <span>Backspin Ahmedbad</span>
+                <span>Backspin Ahmedabad</span>
               </div>
               <span className="venue-card__maps">
                 <img className="venue-card__pin" src="/gmaps.svg" alt="" />

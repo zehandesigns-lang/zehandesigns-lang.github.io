@@ -134,8 +134,12 @@ export default function App() {
       const frameP = Math.min(1, vp / OPEN_END)
       drawFrame(frameP * (FRAME_COUNT - 1))
 
-      // helper stays through the curtain opening, then fades as they finish
-      hint.style.opacity = String(1 - smoothstep(OPEN_END - 0.1, OPEN_END, vp))
+      // Helper persists while the curtains are still shut / just parting, and is
+      // gone by the time the parchment actually reads as open. (The clip is
+      // visually open well before the final frame, so this fades on the way.)
+      hint.style.opacity = String(
+        1 - smoothstep(OPEN_END * 0.3, OPEN_END * 0.68, vp),
+      )
 
       sal.style.opacity = String(band(vp, 0.4, 0.47, 0.55, 0.62))
       sal.style.transform = `translateY(${rise(vp, 0.4, 0.62)}px)`

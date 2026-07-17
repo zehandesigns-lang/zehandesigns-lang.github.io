@@ -18,6 +18,22 @@
 }
 
 @font-face {
+  font-family: 'Apple Garamond';
+  src: url('./assets/fonts/AppleGaramond-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Apple Garamond';
+  src: url('./assets/fonts/AppleGaramond-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'PP Editorial New';
   src: url('./assets/fonts/PPEditorialNew-UltralightItalic.otf') format('opentype');
   font-weight: 200;

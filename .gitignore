@@ -4,3 +4,4 @@ dist
 .DS_Store
 # source clip — frames are committed under public/frames and used at runtime
 public/curtain-video.mp4
+public/ring-exchange.mp4

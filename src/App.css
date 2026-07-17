@@ -21,59 +21,81 @@
   display: block;
 }
 
-/* Text beats crossfade in place over the open-curtain parchment. */
+/* ---------------------------------------------------------------------------
+   Text beats. Positions mirror the Figma frames (402×874) as % of the stage,
+   so they land in the parchment opening at any phone size.
+   --------------------------------------------------------------------------- */
 .beat {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
   z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
   text-align: center;
-  color: #4a0c0c;
-  /* asymmetric padding nudges the block down so it reads as centred inside the
-     parchment opening (which sits below the valance), not the screen. */
-  padding: 15vh 15vw 3vh;
+  color: #000;
   opacity: 0;
   pointer-events: none;
   will-change: opacity, transform;
 }
 
-.beat__salutation {
+.beat--sal {
+  top: 54.6%; /* Figma y=477 */
+}
+.beat--salam {
+  top: 58.4%; /* Figma y=510 */
+}
+.beat--msg {
+  top: 50.8%; /* Figma y=444 */
+}
+.beat--invite {
+  top: 0;
+  bottom: 0;
+}
+
+/* 36px @402 → 8.96vw; tracking -1.08px → -0.03em */
+.t-display {
+  margin: 0 auto;
+  max-width: 56.2%;
   font-family: 'Apple Garamond', Georgia, serif;
-  font-style: italic;
-  font-weight: 700;
-  font-size: clamp(28px, 8.5vw, 42px);
-  letter-spacing: -0.01em;
-  margin: 0;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(28px, 8.96vw, 42px);
+  line-height: 0.794;
+  letter-spacing: -0.03em;
 }
 
-.beat__message {
-  font-family: 'PP Editorial New', Georgia, serif;
-  font-style: italic;
-  font-weight: 200;
-  font-size: clamp(16px, 4.6vw, 21px);
-  line-height: 1.7;
-  max-width: 19ch;
-  margin: 0;
-  opacity: 0.95;
+/* 24px @402 → 5.97vw; tracking 0.24px → 0.01em */
+.t-note {
+  margin: 0 auto;
+  max-width: 55.5%;
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(19px, 5.97vw, 28px);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
 }
 
+/* ------------------------------ invitation -------------------------------- */
 .invite__eyebrow {
-  font-family: 'PP Editorial New', Georgia, serif;
-  font-style: italic;
-  font-weight: 200;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: clamp(10px, 2.8vw, 12px);
-  line-height: 1.7;
-  max-width: 15ch;
-  margin: 0 0 clamp(18px, 4.5vh, 32px);
-  opacity: 0.82;
+  position: absolute;
+  top: 29.6%; /* Figma y=259 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34.8%; /* Figma w=140 → wraps to three lines */
+  margin: 0;
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(19px, 5.97vw, 28px);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
 }
 
 .invite__names {
+  position: absolute;
+  top: 44.8%; /* Figma y=392 (Section 2 shifts up for date + venue) */
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -84,7 +106,7 @@
   font-family: 'Apple Garamond', Georgia, serif;
   font-weight: 700;
   font-style: italic;
-  font-size: clamp(42px, 14.2vw, 68px);
+  font-size: clamp(44px, 14.18vw, 66px);
   letter-spacing: -0.03em;
 }
 
@@ -92,54 +114,246 @@
   font-family: 'PP Editorial New', Georgia, serif;
   font-weight: 200;
   font-style: italic;
-  font-size: clamp(26px, 9vw, 42px);
+  font-size: clamp(28px, 8.96vw, 42px);
   letter-spacing: -0.03em;
-  margin: 0.04em 0 -0.02em;
 }
 
 .names__arshil {
   font-family: 'Sunday Romantic', 'Apple Garamond', cursive;
   font-weight: 400;
-  font-size: clamp(42px, 14.2vw, 68px);
+  font-size: clamp(44px, 14.18vw, 66px);
   letter-spacing: -0.03em;
 }
 
 .invite__event {
-  font-family: 'PP Editorial New', Georgia, serif;
-  font-style: italic;
-  font-weight: 200;
-  font-size: clamp(19px, 5.6vw, 30px);
-  letter-spacing: 0.01em;
-  margin: clamp(18px, 4.5vh, 32px) 0 0;
+  position: absolute;
+  top: 61.2%; /* Figma y=535 */
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(19px, 5.97vw, 28px);
+  line-height: 0.794;
+  letter-spacing: -0.03em;
 }
 
-/* keep-scrolling cue — sits just below the beat text */
+.invite__date {
+  position: absolute;
+  top: 71.9%; /* Figma y=628 */
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(20px, 5.97vw, 24px);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+}
+
+.invite__venue {
+  position: absolute;
+  top: 76.4%; /* Figma y=668 */
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 0 1px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #000;
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(15px, 4.48vw, 18px);
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: #000;
+  cursor: pointer;
+}
+
+/* -------------------- keep-scrolling cue (beats 1–3) ---------------------- */
 .cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64.8%; /* Figma hand y=566 */
+  z-index: 12;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  margin-top: clamp(26px, 6vh, 52px);
-  color: #4a0c0c;
-  opacity: 0.72;
+  color: #000;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.cue__gesture {
+  position: relative;
+  width: 50px;
+  height: 81px;
+  animation: handSwipe 2.4s ease-in-out infinite;
+}
+
+.cue__hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50px;
+  height: 45px;
+  display: block;
+}
+
+.cue__line {
+  position: absolute;
+  left: 6.5px;
+  top: 8px;
+  width: 1px;
+  height: 73px;
+  background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0));
 }
 
 .cue__text {
-  font-family: 'PP Editorial New', Georgia, serif;
-  font-style: italic;
+  margin: 10px 0 0; /* Figma: gesture ends 647, text at 657 */
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 0.794;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
-  letter-spacing: 0.24em;
-  font-size: 10px;
-  text-indent: 0.24em;
 }
 
-.cue svg {
-  width: 22px;
-  height: 22px;
-  animation: floatDown 1.7s ease-in-out infinite;
+/* -------------------------------- venue popup ----------------------------- */
+.venue-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8vw;
+  background: rgba(20, 6, 8, 0.62);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  animation: fadeIn 0.28s ease both;
 }
 
-/* spinning record — background-music toggle, bottom-right */
+.venue-close {
+  position: absolute;
+  top: calc(50% - min(46vw, 205px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  cursor: pointer;
+}
+
+.venue-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.venue-card {
+  position: relative;
+  display: block;
+  width: min(86vw, 380px);
+  text-decoration: none;
+  animation: venueRise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.venue-card__art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* venue name + maps link, centred over the framed photo */
+.venue-card__overlay {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: min(4.5vw, 20px);
+  width: 100%;
+}
+
+.venue-card__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.venue-card__logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.venue-card__name span {
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(16px, 4.8vw, 18px);
+  letter-spacing: 0.18px;
+  color: #fff;
+  text-shadow: 0 -2px 4px rgba(0, 0, 0, 0.79);
+}
+
+.venue-card__maps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.venue-card__pin {
+  width: 9px;
+  height: 13px;
+  display: block;
+}
+
+.venue-card__maps-label {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  color: #fff;
+  border-bottom: 1px solid #fff;
+  line-height: 1.1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes venueRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ----------------------- spinning record (music) -------------------------- */
 .disc {
   position: fixed;
   right: max(env(safe-area-inset-right), 18px);
@@ -179,15 +393,7 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .disc img {
-    animation: none;
-  }
-}
-
-/* Initial scroll hint (per Figma 7:3): hand + trailing gradient line, sitting
-   just above centre. Geometry mirrors the design frame (402×874): hand top at
-   50% − 100px, text top at 50% − 9px. */
+/* ------------- initial helper over the closed curtains (Figma 7:3) -------- */
 .hint {
   position: fixed;
   left: 50%;
@@ -217,7 +423,6 @@
   display: block;
 }
 
-/* motion trail: opaque at the fingertip, fading downward */
 .hint__line {
   position: absolute;
   left: 12.5px;
@@ -260,23 +465,10 @@
   }
 }
 
-@keyframes floatDown {
-  0% {
-    transform: translateY(-6px);
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(6px);
-    opacity: 0.25;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hint__gesture,
-  .cue svg {
+  .cue__gesture,
+  .disc img {
     animation: none;
   }
 }

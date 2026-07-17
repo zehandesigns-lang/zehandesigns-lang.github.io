@@ -2,24 +2,30 @@
 // Add a new entry here to mint a new personalized link.
 
 export interface Recipient {
-  /** Who the note is addressed to, e.g. "Zaid & Family". */
+  /** Who the note is addressed to — rendered as "For {salutation}". */
   salutation: string
-  /** A warm, personal note shown right after the curtains open. */
+  /** Greeting beat shown after the salutation. */
+  greeting: string
+  /** The personal note. */
   message: string
 }
+
+const GREETING = 'Assalamualaikum'
+const MESSAGE =
+  'zindagi ki sabse ke khushi me aap unme se hai jo humare dil ke bhot kareeb hai'
 
 export const recipients: Record<string, Recipient> = {
   zaid: {
     salutation: 'Zaid & Family',
-    message:
-      'Some blessings we hold closer than most — and yours is one of them. Before we share this joy with the world, we wanted you to be the first to know.',
+    greeting: GREETING,
+    message: MESSAGE,
   },
 }
 
 export const fallbackRecipient: Recipient = {
   salutation: 'Our Cherished Guest',
-  message:
-    'Some moments are meant to be shared with the people who matter most. Before we tell the world, we wanted you to know.',
+  greeting: GREETING,
+  message: MESSAGE,
 }
 
 /** Resolve the recipient from the current URL path (first segment). */

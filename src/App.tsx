@@ -370,7 +370,6 @@ export default function App() {
             <img className="venue-card__art" src="/venue-design.png" alt="" />
             <div className="venue-card__overlay">
               <div className="venue-card__name">
-                <img className="venue-card__logo" src="/venue-logo.png" alt="" />
                 <span>Backspin Ahmedbad</span>
               </div>
               <span className="venue-card__maps">

@@ -307,8 +307,8 @@
 .venue-card__name span {
   font-family: 'Apple Garamond', Georgia, serif;
   font-weight: 300;
-  font-size: clamp(16px, 4.8vw, 18px);
-  letter-spacing: 0.18px;
+  font-size: clamp(24px, 7vw, 32px);
+  letter-spacing: 0.2px;
   color: #fff;
   text-shadow: 0 -2px 4px rgba(0, 0, 0, 0.79);
 }

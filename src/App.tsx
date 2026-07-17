@@ -141,11 +141,13 @@ export default function App() {
         1 - smoothstep(OPEN_END * 0.3, OPEN_END * 0.68, vp),
       )
 
-      sal.style.opacity = String(band(vp, 0.4, 0.47, 0.55, 0.62))
-      sal.style.transform = `translateY(${rise(vp, 0.4, 0.62)}px)`
+      // Salutation picks up right where the helper leaves off (~0.26) — it does
+      // not wait for the curtains to reach their final frame.
+      sal.style.opacity = String(band(vp, 0.22, 0.31, 0.52, 0.6))
+      sal.style.transform = `translateY(${rise(vp, 0.22, 0.6)}px)`
 
-      msg.style.opacity = String(band(vp, 0.62, 0.69, 0.8, 0.87))
-      msg.style.transform = `translateY(${rise(vp, 0.62, 0.87)}px)`
+      msg.style.opacity = String(band(vp, 0.6, 0.67, 0.8, 0.87))
+      msg.style.transform = `translateY(${rise(vp, 0.6, 0.87)}px)`
 
       // invitation rises in from below and settles (does not drift away)
       const inP = smoothstep(0.88, 0.96, vp)

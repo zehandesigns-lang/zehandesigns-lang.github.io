@@ -139,6 +139,52 @@
   animation: floatDown 1.7s ease-in-out infinite;
 }
 
+/* spinning record — background-music toggle, bottom-right */
+.disc {
+  position: fixed;
+  right: max(env(safe-area-inset-right), 18px);
+  bottom: max(env(safe-area-inset-bottom), 20px);
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  z-index: 50;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  transition: opacity 0.3s ease;
+}
+
+.disc img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  animation: spin 3.4s linear infinite;
+}
+
+.disc--muted {
+  opacity: 0.5;
+}
+
+.disc--muted img {
+  animation-play-state: paused;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disc img {
+    animation: none;
+  }
+}
+
 /* initial scroll hint (cream, over the closed curtains) */
 .hint {
   position: fixed;

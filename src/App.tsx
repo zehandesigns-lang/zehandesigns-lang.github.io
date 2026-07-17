@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getRecipient } from './recipients'
 import './fonts.css'
 import './App.css'
@@ -55,6 +55,39 @@ export default function App() {
   const msgRef = useRef<HTMLDivElement>(null)
   const inviteRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
+  const audioRef = useRef<HTMLAudioElement>(null)
+  const startedRef = useRef(false)
+  const [muted, setMuted] = useState(false)
+
+  // Background music: try to autoplay, and (since browsers block sound until a
+  // gesture) also start on the first interaction. Tapping the record mutes it.
+  useEffect(() => {
+    const audio = audioRef.current!
+    audio.volume = 0.7
+    const play = () => {
+      audio.play().then(() => (startedRef.current = true)).catch(() => {})
+    }
+    play()
+    const onFirst = () => {
+      if (!startedRef.current) play()
+    }
+    window.addEventListener('pointerdown', onFirst, { passive: true })
+    window.addEventListener('scroll', onFirst, { passive: true })
+    window.addEventListener('keydown', onFirst)
+    return () => {
+      window.removeEventListener('pointerdown', onFirst)
+      window.removeEventListener('scroll', onFirst)
+      window.removeEventListener('keydown', onFirst)
+    }
+  }, [])
+
+  const toggleMute = () => {
+    const audio = audioRef.current!
+    if (!startedRef.current) audio.play().then(() => (startedRef.current = true)).catch(() => {})
+    const next = !audio.muted
+    audio.muted = next
+    setMuted(next)
+  }
 
   useEffect(() => {
     const canvas = canvasRef.current!
@@ -198,6 +231,17 @@ export default function App() {
           </div>
         </div>
       </div>
+
+      <audio ref={audioRef} src="/music.mp3" loop preload="auto" />
+
+      <button
+        type="button"
+        className={`disc${muted ? ' disc--muted' : ''}`}
+        onClick={toggleMute}
+        aria-label={muted ? 'Unmute music' : 'Mute music'}
+      >
+        <img src="/cd.png" alt="" />
+      </button>
 
       <div className="hint" ref={hintRef}>
         <svg className="hint__arrow" viewBox="0 0 24 24" aria-hidden="true">

@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+.DS_Store
+# source clip — frames are committed under public/frames and used at runtime
+public/curtain-video.mp4

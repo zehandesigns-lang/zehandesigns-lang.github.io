@@ -1,0 +1,207 @@
+.scroll-root {
+  position: relative;
+  width: 100%;
+}
+
+/* Pinned stage — the whole experience happens here. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #3a0708;
+}
+
+.curtain-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Text beats crossfade in place over the open-curtain parchment. */
+.beat {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #4a0c0c;
+  /* asymmetric padding nudges the block down so it reads as centred inside the
+     parchment opening (which sits below the valance), not the screen. */
+  padding: 15vh 15vw 3vh;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.beat__salutation {
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(28px, 8.5vw, 42px);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.beat__message {
+  font-family: 'PP Editorial New', Georgia, serif;
+  font-style: italic;
+  font-weight: 200;
+  font-size: clamp(16px, 4.6vw, 21px);
+  line-height: 1.7;
+  max-width: 19ch;
+  margin: 0;
+  opacity: 0.95;
+}
+
+.invite__eyebrow {
+  font-family: 'PP Editorial New', Georgia, serif;
+  font-style: italic;
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: clamp(10px, 2.8vw, 12px);
+  line-height: 1.7;
+  max-width: 15ch;
+  margin: 0 0 clamp(18px, 4.5vh, 32px);
+  opacity: 0.82;
+}
+
+.invite__names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.794;
+}
+
+.names__isma {
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(42px, 14.2vw, 68px);
+  letter-spacing: -0.03em;
+}
+
+.names__amp {
+  font-family: 'PP Editorial New', Georgia, serif;
+  font-weight: 200;
+  font-style: italic;
+  font-size: clamp(26px, 9vw, 42px);
+  letter-spacing: -0.03em;
+  margin: 0.04em 0 -0.02em;
+}
+
+.names__arshil {
+  font-family: 'Sunday Romantic', 'Apple Garamond', cursive;
+  font-weight: 400;
+  font-size: clamp(42px, 14.2vw, 68px);
+  letter-spacing: -0.03em;
+}
+
+.invite__event {
+  font-family: 'PP Editorial New', Georgia, serif;
+  font-style: italic;
+  font-weight: 200;
+  font-size: clamp(19px, 5.6vw, 30px);
+  letter-spacing: 0.01em;
+  margin: clamp(18px, 4.5vh, 32px) 0 0;
+}
+
+/* keep-scrolling cue — sits just below the beat text */
+.cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: clamp(26px, 6vh, 52px);
+  color: #4a0c0c;
+  opacity: 0.72;
+}
+
+.cue__text {
+  font-family: 'PP Editorial New', Georgia, serif;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 10px;
+  text-indent: 0.24em;
+}
+
+.cue svg {
+  width: 22px;
+  height: 22px;
+  animation: floatDown 1.7s ease-in-out infinite;
+}
+
+/* initial scroll hint (cream, over the closed curtains) */
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(env(safe-area-inset-bottom), 5vh);
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #f6ecda;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.hint__arrow {
+  width: 26px;
+  height: 26px;
+  animation: floatUp 1.7s ease-in-out infinite;
+}
+
+.hint__text {
+  font-family: 'PP Editorial New', Georgia, serif;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 11px;
+  opacity: 0.9;
+  text-indent: 0.24em;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(7px);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-7px);
+    opacity: 0.2;
+  }
+}
+
+@keyframes floatDown {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(6px);
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint__arrow,
+  .cue svg {
+    animation: none;
+  }
+}

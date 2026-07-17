@@ -1,0 +1,23 @@
+:root {
+  --cream: #fffaf4;
+  --maroon: #51090a;
+  --ink: #4a0c0c;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #3a0708;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}

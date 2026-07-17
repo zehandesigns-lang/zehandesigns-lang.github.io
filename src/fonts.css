@@ -1,0 +1,26 @@
+/* Self-hosted fonts bundled from the design (copied from the system).
+   Files live in src/assets/fonts and are fingerprinted by Vite at build. */
+
+@font-face {
+  font-family: 'Apple Garamond';
+  src: url('./assets/fonts/AppleGaramond-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('./assets/fonts/PPEditorialNew-UltralightItalic.otf') format('opentype');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sunday Romantic';
+  src: url('./assets/fonts/SundayRomantic-Regular-DEMO.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

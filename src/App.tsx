@@ -225,7 +225,7 @@ export default function App() {
             <div className="invite__names">
               <span className="names__isma">Isma</span>
               <span className="names__amp">&amp;</span>
-              <span className="names__arshil">Arshil</span>
+              <span className="names__arshil">Arshil&rsquo;s</span>
             </div>
             <p className="invite__event">Engagement Ceremony</p>
           </div>

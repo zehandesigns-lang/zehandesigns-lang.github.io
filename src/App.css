@@ -235,7 +235,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8vw;
+  padding: 3vw;
   background: rgba(20, 6, 8, 0.62);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
@@ -267,7 +267,7 @@
 .venue-card {
   position: relative;
   display: block;
-  width: min(86vw, 380px);
+  width: min(94vw, 560px);
   text-decoration: none;
   animation: venueRise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }

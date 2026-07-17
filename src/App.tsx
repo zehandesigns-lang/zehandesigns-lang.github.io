@@ -134,6 +134,9 @@ export default function App() {
       const frameP = Math.min(1, vp / OPEN_END)
       drawFrame(frameP * (FRAME_COUNT - 1))
 
+      // helper stays through the curtain opening, then fades as they finish
+      hint.style.opacity = String(1 - smoothstep(OPEN_END - 0.1, OPEN_END, vp))
+
       sal.style.opacity = String(band(vp, 0.4, 0.47, 0.55, 0.62))
       sal.style.transform = `translateY(${rise(vp, 0.4, 0.62)}px)`
 
@@ -179,7 +182,6 @@ export default function App() {
         ? root.offsetHeight - window.innerHeight
         : window.innerHeight * 2
       targetP = heroEnd > 0 ? Math.min(1, Math.max(0, window.scrollY / heroEnd)) : 0
-      hint.style.opacity = String(1 - smoothstep(0, 0.05, targetP))
       kick()
     }
 
@@ -244,17 +246,15 @@ export default function App() {
       </button>
 
       <div className="hint" ref={hintRef}>
-        <svg className="hint__arrow" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M6 14l6-6 6 6"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <span className="hint__text">Scroll to reveal</span>
+        <div className="hint__gesture">
+          <span className="hint__line" aria-hidden="true" />
+          <img className="hint__hand" src="/hand.png" alt="" />
+        </div>
+        <p className="hint__text">
+          Scroll slowly
+          <br />
+          to reveal
+        </p>
       </div>
     </>
   )

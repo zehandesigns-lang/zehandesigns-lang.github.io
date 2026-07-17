@@ -185,49 +185,78 @@
   }
 }
 
-/* initial scroll hint (cream, over the closed curtains) */
+/* Initial scroll hint (per Figma 7:3): hand + trailing gradient line, sitting
+   just above centre. Geometry mirrors the design frame (402×874): hand top at
+   50% − 100px, text top at 50% − 9px. */
 .hint {
   position: fixed;
   left: 50%;
-  bottom: max(env(safe-area-inset-bottom), 5vh);
+  top: calc(50% - 100px);
   transform: translateX(-50%);
   z-index: 30;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  color: #f6ecda;
   pointer-events: none;
-  transition: opacity 0.35s ease;
+  will-change: opacity;
 }
 
-.hint__arrow {
-  width: 26px;
-  height: 26px;
-  animation: floatUp 1.7s ease-in-out infinite;
+.hint__gesture {
+  position: relative;
+  width: 63px;
+  height: 80px;
+  animation: handSwipe 2.4s ease-in-out infinite;
+}
+
+.hint__hand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 63px;
+  height: 57px;
+  display: block;
+}
+
+/* motion trail: opaque at the fingertip, fading downward */
+.hint__line {
+  position: absolute;
+  left: 12.5px;
+  top: 7px;
+  width: 1px;
+  height: 73px;
+  background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0));
 }
 
 .hint__text {
-  font-family: 'PP Editorial New', Georgia, serif;
-  font-style: italic;
+  margin: 11px 0 0;
+  width: 151px;
+  font-family: 'Apple Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 0.794;
+  letter-spacing: -0.72px;
   text-transform: uppercase;
-  letter-spacing: 0.24em;
-  font-size: 11px;
-  opacity: 0.9;
-  text-indent: 0.24em;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 3px 4px rgba(0, 0, 0, 0.72);
 }
 
-@keyframes floatUp {
+/* the hand rises, trail following — reads as a slow swipe up */
+@keyframes handSwipe {
   0% {
-    transform: translateY(7px);
-    opacity: 0.2;
+    transform: translateY(18px);
+    opacity: 0;
   }
-  50% {
+  18% {
+    opacity: 1;
+  }
+  72% {
     opacity: 1;
   }
   100% {
-    transform: translateY(-7px);
-    opacity: 0.2;
+    transform: translateY(-18px);
+    opacity: 0;
   }
 }
 
@@ -246,7 +275,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hint__arrow,
+  .hint__gesture,
   .cue svg {
     animation: none;
   }
